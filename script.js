@@ -1,6 +1,9 @@
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
 const navLinks = Array.from(document.querySelectorAll(".nav-pill"));
+const resourceCards = Array.from(document.querySelectorAll(".resource-card"));
+const resourceDialog = document.getElementById("resourceDialog");
+const resourceDialogClose = document.getElementById("resourceDialogClose");
 const sections = navLinks
   .map((link) => {
     const target = document.querySelector(link.getAttribute("href"));
@@ -47,3 +50,41 @@ const observer = new IntersectionObserver(
 );
 
 sections.forEach((section) => observer.observe(section));
+
+const openResourceDialog = () => {
+  if (!resourceDialog) {
+    return;
+  }
+
+  resourceDialog.hidden = false;
+  resourceDialogClose?.focus();
+};
+
+const closeResourceDialog = () => {
+  if (!resourceDialog) {
+    return;
+  }
+
+  resourceDialog.hidden = true;
+};
+
+resourceCards.forEach((card) => {
+  card.addEventListener("click", (event) => {
+    event.preventDefault();
+    openResourceDialog();
+  });
+});
+
+resourceDialogClose?.addEventListener("click", closeResourceDialog);
+
+resourceDialog?.addEventListener("click", (event) => {
+  if (event.target === resourceDialog) {
+    closeResourceDialog();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && resourceDialog && !resourceDialog.hidden) {
+    closeResourceDialog();
+  }
+});
