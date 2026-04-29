@@ -3,6 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Impact Path Toolkit helps teams plan, align, and implement community-focused projects with practical guidance." />
     <title>Impact Path Toolkit</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,6 +15,8 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+
     <header class="site-header">
       <div class="top-bar">
         <a class="brand" href="#home" aria-label="Impact Path Toolkit home">
@@ -31,7 +36,7 @@
         </button>
 
         <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-          <a href="#home" class="nav-pill active">Home</a>
+          <a href="#home" class="nav-pill active" aria-current="page">Home</a>
           <a href="#focus" class="nav-pill">Focus Areas</a>
           <a href="#community" class="nav-pill">Community Buy-In</a>
           <a href="#fit" class="nav-pill">Local Fit</a>
@@ -41,7 +46,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="mainContent">
       <section class="hero" id="home">
         <div class="container hero-grid">
           <div>
@@ -64,7 +69,9 @@
           <aside class="image-slot has-image" aria-label="Hero image">
             <img
               src="assets/This%20is%20the%20main%20image.jpg"
-              alt="Community group gathered outdoors for an environmental activity" />
+              alt="Community group gathered outdoors for an environmental activity"
+              fetchpriority="high"
+              decoding="async" />
           </aside>
         </div>
       </section>
@@ -123,7 +130,9 @@
           <aside class="image-slot has-image" aria-label="Community image">
             <img
               src="assets/community_image.jpg"
-              alt="Volunteers standing in a forest restoration area" />
+              alt="Volunteers standing in a forest restoration area"
+              loading="lazy"
+              decoding="async" />
           </aside>
         </div>
       </section>
@@ -149,7 +158,9 @@
           <aside class="image-slot has-image" aria-label="Local fit image">
             <img
               src="assets/image%201.jpg"
-              alt="Hands around a newly planted seedling" />
+              alt="Hands around a newly planted seedling"
+              loading="lazy"
+              decoding="async" />
           </aside>
         </div>
       </section>
@@ -172,7 +183,9 @@
           <aside class="image-slot has-image" aria-label="Outcomes image">
             <img
               src="assets/647141d5dfcd888dfbff29b5bcd2fd95.jpg"
-              alt="Collaborative team planning session around a table" />
+              alt="Collaborative team planning session around a table"
+              loading="lazy"
+              decoding="async" />
           </aside>
         </div>
       </section>
@@ -181,10 +194,30 @@
         <div class="container">
           <h2>Resources</h2>
           <div class="resource-grid">
-            <a href="#" class="resource-card">Implementation Planner</a>
-            <a href="#" class="resource-card">Facilitation Guide</a>
-            <a href="#" class="resource-card">Monthly Review Template</a>
-            <a href="#" class="resource-card">Training Starter Pack</a>
+            <button
+              type="button"
+              class="resource-card"
+              data-resource="Implementation Planner">
+              Implementation Planner
+            </button>
+            <button
+              type="button"
+              class="resource-card"
+              data-resource="Facilitation Guide">
+              Facilitation Guide
+            </button>
+            <button
+              type="button"
+              class="resource-card"
+              data-resource="Monthly Review Template">
+              Monthly Review Template
+            </button>
+            <button
+              type="button"
+              class="resource-card"
+              data-resource="Training Starter Pack">
+              Training Starter Pack
+            </button>
           </div>
         </div>
       </section>
@@ -201,18 +234,22 @@
           aria-label="Footer image">
           <img
             src="assets/unitiy.jpg"
-            alt="Students creating an environmental poster together" />
+            alt="Students creating an environmental poster together"
+            loading="lazy"
+            decoding="async" />
         </aside>
       </div>
     </footer>
 
     <div class="dialog-backdrop" id="resourceDialog" hidden>
       <div
+        id="resourceDialogPanel"
         class="dialog-panel"
         role="dialog"
         aria-modal="true"
         aria-labelledby="resourceDialogTitle"
-        aria-describedby="resourceDialogDesc">
+        aria-describedby="resourceDialogDesc"
+        tabindex="-1">
         <h3 id="resourceDialogTitle">Notice</h3>
         <p id="resourceDialogDesc">Resources not available</p>
         <button type="button" class="dialog-close" id="resourceDialogClose">

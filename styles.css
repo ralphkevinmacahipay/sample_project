@@ -21,6 +21,28 @@ html {
   scroll-behavior: smooth;
 }
 
+body.no-scroll {
+  overflow: hidden;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -200px;
+  z-index: 100;
+  background: #ffffff;
+  border: 2px solid #1b75cb;
+  border-radius: 10px;
+  color: #0f4f86;
+  padding: 0.5rem 0.8rem;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.skip-link:focus-visible {
+  top: 0.8rem;
+}
+
 body {
   margin: 0;
   color: var(--ink);
@@ -161,7 +183,8 @@ ul {
 
 .nav-pill:hover,
 .nav-pill:focus-visible,
-.nav-pill.active {
+.nav-pill.active,
+.nav-pill[aria-current="page"] {
   filter: brightness(1.05);
   transform: translateY(-1px);
 }
@@ -379,14 +402,29 @@ h3 {
 }
 
 .resource-card {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  font-family: "Outfit", sans-serif;
+  font-size: 1rem;
   border-radius: 12px;
   background: #fff;
   border: 1px solid #c9d8e8;
   padding: 1rem;
   color: #164a7f;
-  text-decoration: none;
   font-weight: 700;
   box-shadow: 0 6px 16px rgba(19, 58, 100, 0.08);
+  cursor: pointer;
+}
+
+.resource-card:hover,
+.resource-card:focus-visible,
+.dialog-close:hover,
+.dialog-close:focus-visible,
+.menu-toggle:focus-visible {
+  outline: none;
+  border-color: #6ea5d8;
+  box-shadow: 0 0 0 3px rgba(27, 117, 203, 0.18);
 }
 
 .site-footer {
@@ -533,5 +571,17 @@ h3 {
   .s6 {
     top: 15%;
     left: 16%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .nav-pill,
+  .resource-card,
+  .dialog-close {
+    transition: none;
   }
 }
