@@ -7,6 +7,7 @@
       "request": "launch",
       "url": "http://localhost:5500",
       "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "Start local static server",
       "presentation": {
         "group": "CFaH",
         "order": 1
