@@ -5,219 +5,391 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Impact Path Toolkit helps teams plan, align, and implement community-focused projects with practical guidance." />
-    <title>Impact Path Toolkit</title>
+      content="Community Food and Health Toolkit for designing integrated food system and nutrition interventions in small island settings." />
+    <title>Community Food and Health Toolkit</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Manrope:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
       rel="stylesheet" />
+    <link rel="manifest" href="manifest.webmanifest" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <a class="skip-link" href="#mainContent">Skip to main content</a>
 
-    <header class="site-header">
-      <div class="top-bar">
-        <a class="brand" href="#home" aria-label="Impact Path Toolkit home">
-          <div class="brand-wheel" aria-hidden="true"></div>
-          <div class="brand-text">
-            <span class="brand-line">Impact Path</span>
-            <span class="brand-line">Toolkit</span>
-          </div>
+    <header class="site-header" id="home">
+      <div class="container top-bar">
+        <a
+          class="brand"
+          href="#home"
+          aria-label="Community Food and Health Toolkit home">
+          <span class="brand-orb" aria-hidden="true"></span>
+          <span>
+            <strong>Community Food and Health</strong>
+            <small>CFaH Toolkit</small>
+          </span>
         </a>
 
         <button
           class="menu-toggle"
           id="menuToggle"
-          aria-expanded="false"
-          aria-controls="mainNav">
+          aria-controls="mainNav"
+          aria-expanded="false">
           Menu
         </button>
 
-        <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-          <a href="#home" class="nav-pill active" aria-current="page">Home</a>
-          <a href="#focus" class="nav-pill">Focus Areas</a>
-          <a href="#community" class="nav-pill">Community Buy-In</a>
-          <a href="#fit" class="nav-pill">Local Fit</a>
-          <a href="#outcomes" class="nav-pill">Outcomes</a>
-          <a href="#resources" class="nav-pill">Resources</a>
+        <nav id="mainNav" class="main-nav" aria-label="Primary">
+          <a href="#dashboard" class="nav-link">Dashboard</a>
+          <a href="#moduleExplorer" class="nav-link">Interventions</a>
+          <a href="#connectView" class="nav-link">Connect</a>
+          <a href="#designPlan" class="nav-link">My Plan</a>
+          <a href="#mel" class="nav-link">Track and Learn</a>
+          <a href="#learningHub" class="nav-link">Learning Hub</a>
         </nav>
+
+        <div class="toolbar" aria-label="Language and profile">
+          <label for="languageToggle" class="sr-only">Language</label>
+          <select id="languageToggle">
+            <option value="en">English</option>
+            <option value="local">Local Language</option>
+          </select>
+          <button type="button" id="openProfile" class="ghost-btn">
+            Community Login
+          </button>
+        </div>
       </div>
     </header>
 
     <main id="mainContent">
-      <section class="hero" id="home">
+      <section class="hero" id="dashboard">
         <div class="container hero-grid">
           <div>
-            <h1>Plan Better Projects With a Practical, Visual Toolkit</h1>
+            <p class="eyebrow">Outcome-driven, value-chain grounded</p>
+            <h1>
+              Design integrated food and nutrition interventions for small
+              island communities.
+            </h1>
             <p>
-              Impact Path Toolkit is a simple web guide for teams launching new
-              services, programs, or digital tools. It helps you move from ideas
-              to action by asking the right questions at the right time.
-            </p>
-            <p>
-              Explore six key domains, gather team feedback, and build a shared
-              roadmap that is realistic, measurable, and easy to communicate.
+              Build practical intervention pathways from production to healthy
+              diets, aligned with the Global CFaH Theory of Change and
+              community-led adaptation.
             </p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#focus">Start Exploring</a>
-              <a class="btn btn-secondary" href="#resources">View Resources</a>
+              <a href="#moduleExplorer" class="btn btn-primary"
+                >Start Designing</a
+              >
+              <a href="#designPlan" class="btn btn-outline">Generate Plan</a>
+            </div>
+            <div class="role-strip" aria-label="User roles">
+              <span>Public User: Read and download</span>
+              <span>Community Facilitator: Plan and log MEL</span>
+              <span>Administrator: Manage content and analytics</span>
+            </div>
+          </div>
+          <aside class="hero-card">
+            <h2 class="panel-title">Platform Purpose</h2>
+            <ul>
+              <li>Explore interventions by outcomes or value chain stage</li>
+              <li>Adapt modules with island-specific guidance</li>
+              <li>Connect modules into coherent implementation pathways</li>
+              <li>Track indicators and adapt through iterative learning</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="moduleExplorer">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Modular intervention explorer</p>
+            <h2>Navigate by outcome or by value chain stage</h2>
+            <p>
+              Select modules, expand details, compare requirements, and combine
+              interventions into a connected strategy.
+            </p>
+          </header>
+
+          <div class="dual-nav" aria-label="Dual navigation">
+            <div>
+              <h3>Outcome Domains</h3>
+              <div class="pill-group" id="outcomeFilters"></div>
+            </div>
+            <div>
+              <h3>Value Chain Stages</h3>
+              <div class="pill-group" id="stageFilters"></div>
             </div>
           </div>
 
-          <aside class="image-slot has-image" aria-label="Hero image">
-            <img
-              src="assets/This%20is%20the%20main%20image.jpg"
-              alt="Community group gathered outdoors for an environmental activity"
-              fetchpriority="high"
-              decoding="async" />
-          </aside>
-        </div>
-      </section>
-
-      <section class="content" id="focus">
-        <div class="container two-col">
-          <article>
-            <h2>Who Is This For?</h2>
-            <ul>
-              <li>
-                Project leads planning implementation in real-world settings.
-              </li>
-              <li>Service teams aligning goals across departments.</li>
-              <li>
-                Community partners shaping adoption and communication plans.
-              </li>
-            </ul>
-
-            <h2>Why Use This Toolkit?</h2>
-            <ul>
-              <li>Gives structure without heavy process overhead.</li>
-              <li>
-                Supports quicker decisions with clear implementation
-                checkpoints.
-              </li>
-              <li>
-                Encourages collaboration through shared language and visuals.
-              </li>
-            </ul>
-          </article>
-
-          <div
-            class="framework-wheel"
-            aria-label="Implementation framework wheel">
-            <div class="wheel-center">Your<br />Project</div>
-            <div class="wheel-segment s1">Vision &amp;<br />Scope</div>
-            <div class="wheel-segment s2">Team<br />Engagement</div>
-            <div class="wheel-segment s3">System<br />Fit</div>
-            <div class="wheel-segment s4">Priority<br />Alignment</div>
-            <div class="wheel-segment s5">Outcome<br />Tracking</div>
-            <div class="wheel-segment s6">Adoption &amp;<br />Scale</div>
+          <div class="filter-row" aria-label="Search and filters">
+            <label>
+              Search modules
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Type module, skill, or keyword" />
+            </label>
+            <label>
+              Context
+              <select id="contextFilter">
+                <option value="all">All contexts</option>
+                <option value="coastal">Coastal communities</option>
+                <option value="upland">Upland communities</option>
+                <option value="urban">Peri-urban communities</option>
+                <option value="outer-island">Outer island communities</option>
+              </select>
+            </label>
+            <label>
+              Resource level
+              <select id="resourceFilter">
+                <option value="all">All levels</option>
+                <option value="low">Low resource</option>
+                <option value="medium">Medium resource</option>
+                <option value="high">High resource</option>
+              </select>
+            </label>
+            <label>
+              Skill level
+              <select id="skillFilter">
+                <option value="all">All levels</option>
+                <option value="basic">Basic</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </label>
+            <label>
+              Sustainability goal
+              <select id="sustainabilityFilter">
+                <option value="all">All goals</option>
+                <option value="soil">Soil and biodiversity</option>
+                <option value="water">Water efficiency</option>
+                <option value="waste">Circularity and waste reduction</option>
+                <option value="equity">Social inclusion</option>
+              </select>
+            </label>
           </div>
+
+          <div class="module-grid" id="moduleGrid" aria-live="polite"></div>
         </div>
       </section>
 
-      <section class="highlight" id="community">
-        <div class="container highlight-grid">
+      <section class="section alt" id="connectView">
+        <div class="container two-col">
           <div>
-            <h2>Community Buy-In</h2>
+            <header class="section-head compact">
+              <p class="eyebrow">Connect interventions</p>
+              <h2>Visualize how selected modules work together</h2>
+            </header>
             <p>
-              Create trust early. Run short listening sessions, include
-              frontline perspectives, and communicate decisions in plain
-              language so everyone can follow the journey.
+              Select at least two modules to generate a node-based pathway view.
+              Cross-stage links are auto-built based on ToC logic and value
+              chain flow.
             </p>
+            <div class="selected-modules" id="selectedModules"></div>
           </div>
-          <aside class="image-slot has-image" aria-label="Community image">
-            <img
-              src="assets/community_image.jpg"
-              alt="Volunteers standing in a forest restoration area"
-              loading="lazy"
-              decoding="async" />
-          </aside>
+          <div
+            class="diagram-panel"
+            id="synergyGraph"
+            aria-label="Intervention synergy diagram"></div>
         </div>
       </section>
 
-      <section class="content" id="fit">
-        <div class="container two-col reverse">
-          <article>
-            <h2>Local Fit &amp; Delivery Conditions</h2>
-            <p>
-              Match your plan to local capability. Consider staffing, digital
-              readiness, policy requirements, and partner capacity before
-              launch.
-            </p>
-            <h3>Quick Checklist</h3>
-            <ul>
-              <li>Roles and responsibilities defined</li>
-              <li>Support and escalation routes mapped</li>
-              <li>Training format selected</li>
-              <li>Risk mitigation actions agreed</li>
-            </ul>
-          </article>
-
-          <aside class="image-slot has-image" aria-label="Local fit image">
-            <img
-              src="assets/image%201.jpg"
-              alt="Hands around a newly planted seedling"
-              loading="lazy"
-              decoding="async" />
-          </aside>
-        </div>
-      </section>
-
-      <section class="content" id="outcomes">
-        <div class="container two-col">
-          <article>
-            <h2>Outcomes &amp; Learning</h2>
-            <p>
-              Define what success looks like before implementation starts. Track
-              a mix of service outcomes, user experience signals, and delivery
-              performance metrics.
-            </p>
-            <p>
-              Review progress monthly, capture lessons quickly, and adapt your
-              plan while momentum is high.
-            </p>
-          </article>
-
-          <aside class="image-slot has-image" aria-label="Outcomes image">
-            <img
-              src="assets/647141d5dfcd888dfbff29b5bcd2fd95.jpg"
-              alt="Collaborative team planning session around a table"
-              loading="lazy"
-              decoding="async" />
-          </aside>
-        </div>
-      </section>
-
-      <section class="resources" id="resources">
+      <section class="section" id="frameworks">
         <div class="container">
-          <h2>Resources</h2>
+          <header class="section-head compact">
+            <p class="eyebrow">Interactive infographics</p>
+            <h2>
+              Theory of Change, value chain, and agroecological principles
+            </h2>
+          </header>
+          <div class="tab-row" role="tablist" aria-label="Framework diagrams">
+            <button class="tab-btn active" data-diagram="toc" role="tab">
+              Theory of Change
+            </button>
+            <button class="tab-btn" data-diagram="chain" role="tab">
+              Food Value Chain
+            </button>
+            <button class="tab-btn" data-diagram="agro" role="tab">
+              10 Agroecological Elements
+            </button>
+          </div>
+          <div
+            class="diagram-panel"
+            id="frameworkGraph"
+            aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="section alt" id="designPlan">
+        <div class="container two-col">
+          <div>
+            <header class="section-head compact">
+              <p class="eyebrow">Design my intervention plan</p>
+              <h2>Guided decision workflow</h2>
+            </header>
+
+            <form id="plannerForm" class="planner-form">
+              <fieldset>
+                <legend>Desired outcomes</legend>
+                <div class="check-grid" id="plannerOutcomes"></div>
+              </fieldset>
+
+              <label>
+                Community context
+                <select id="plannerContext">
+                  <option value="coastal">Coastal</option>
+                  <option value="upland">Upland</option>
+                  <option value="urban">Peri-urban</option>
+                  <option value="outer-island">Outer island</option>
+                </select>
+              </label>
+
+              <label>
+                Available resource level
+                <select id="plannerResources">
+                  <option value="low">Low</option>
+                  <option value="medium">Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </label>
+
+              <label>
+                Existing local skills
+                <select id="plannerSkills">
+                  <option value="basic">Basic</option>
+                  <option value="intermediate">Intermediate</option>
+                  <option value="advanced">Advanced</option>
+                </select>
+              </label>
+
+              <label>
+                Priority notes
+                <textarea
+                  id="plannerNotes"
+                  rows="4"
+                  placeholder="e.g., youth unemployment, saline soils, post-harvest loss"></textarea>
+              </label>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                  Generate Pathway
+                </button>
+                <button type="button" id="downloadPdf" class="btn btn-outline">
+                  Download PDF
+                </button>
+                <button
+                  type="button"
+                  id="downloadExcel"
+                  class="btn btn-outline">
+                  Download Excel
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <aside>
+            <h3>Generated Plan</h3>
+            <div id="planResults" class="plan-results">
+              Complete the form to receive recommended module pathways with
+              monitoring indicators.
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="mel">
+        <div class="container two-col">
+          <div>
+            <header class="section-head compact">
+              <p class="eyebrow">Track and learn</p>
+              <h2>Upload MEL data and adapt over time</h2>
+            </header>
+
+            <form id="melForm" class="planner-form">
+              <label>
+                Date
+                <input type="date" id="melDate" required />
+              </label>
+              <label>
+                Module
+                <select id="melModule"></select>
+              </label>
+              <label>
+                Indicator
+                <input
+                  type="text"
+                  id="melIndicator"
+                  placeholder="e.g., households adopting composting"
+                  required />
+              </label>
+              <label>
+                Baseline value
+                <input type="number" id="melBaseline" step="any" required />
+              </label>
+              <label>
+                Current value
+                <input type="number" id="melCurrent" step="any" required />
+              </label>
+              <label>
+                Notes
+                <textarea
+                  id="melNotes"
+                  rows="3"
+                  placeholder="Adaptation decisions and observations"></textarea>
+              </label>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                  Add MEL Entry
+                </button>
+                <label class="file-btn" for="melUpload">Upload CSV</label>
+                <input type="file" id="melUpload" accept=".csv" />
+              </div>
+            </form>
+          </div>
+
+          <aside>
+            <div class="mel-chart-wrap">
+              <canvas
+                id="melChart"
+                aria-label="MEL indicator trend chart"></canvas>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Module</th>
+                    <th>Indicator</th>
+                    <th>Baseline</th>
+                    <th>Current</th>
+                  </tr>
+                </thead>
+                <tbody id="melTableBody"></tbody>
+              </table>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section alt" id="learningHub">
+        <div class="container">
+          <header class="section-head compact">
+            <p class="eyebrow">Learning hub</p>
+            <h2>Case studies, templates, and field stories</h2>
+          </header>
           <div class="resource-grid">
-            <button
-              type="button"
-              class="resource-card"
-              data-resource="Implementation Planner">
-              Implementation Planner
-            </button>
-            <button
-              type="button"
-              class="resource-card"
-              data-resource="Facilitation Guide">
-              Facilitation Guide
-            </button>
-            <button
-              type="button"
-              class="resource-card"
-              data-resource="Monthly Review Template">
-              Monthly Review Template
-            </button>
-            <button
-              type="button"
-              class="resource-card"
-              data-resource="Training Starter Pack">
-              Training Starter Pack
-            </button>
+            <a class="resource-card" href="#" data-resource="OneDrive"
+              >Photos and Field Documentation (OneDrive)</a
+            >
+            <a class="resource-card" href="#" data-resource="Canva"
+              >Canva IEC Designs</a
+            >
+            <a class="resource-card" href="#" data-resource="Book.xlsx"
+              >Intervention Database (Book.xlsx)</a
+            >
+            <a class="resource-card" href="#" data-resource="MEL"
+              >MEL Templates and Indicators</a
+            >
           </div>
         </div>
       </section>
@@ -226,38 +398,49 @@
     <footer class="site-footer">
       <div class="container footer-grid">
         <p>
-          Impact Path Toolkit | Built for practical, people-centered
-          implementation.
+          CFaH Toolkit MVP | Web-first, mobile-friendly, modular intervention
+          planning.
         </p>
-        <aside
-          class="image-slot footer-slot has-image"
-          aria-label="Footer image">
-          <img
-            src="assets/unitiy.jpg"
-            alt="Students creating an environmental poster together"
-            loading="lazy"
-            decoding="async" />
-        </aside>
+        <p>Suggested hosting: AWS Lightsail or Azure App Service with SSL.</p>
       </div>
     </footer>
 
-    <div class="dialog-backdrop" id="resourceDialog" hidden>
-      <div
-        id="resourceDialogPanel"
-        class="dialog-panel"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="resourceDialogTitle"
-        aria-describedby="resourceDialogDesc"
-        tabindex="-1">
-        <h3 id="resourceDialogTitle">Notice</h3>
-        <p id="resourceDialogDesc">Resources not available</p>
-        <button type="button" class="dialog-close" id="resourceDialogClose">
-          Close
-        </button>
-      </div>
-    </div>
+    <dialog id="profileDialog" aria-label="Community profile">
+      <form method="dialog" class="profile-form" id="profileForm">
+        <h2>Community Facilitator Profile</h2>
+        <label>
+          Name
+          <input type="text" id="profileName" required />
+        </label>
+        <label>
+          Community
+          <input type="text" id="profileCommunity" required />
+        </label>
+        <label>
+          Role
+          <select id="profileRole">
+            <option value="facilitator">Community Facilitator</option>
+            <option value="admin">Administrator</option>
+          </select>
+        </label>
+        <menu>
+          <button
+            value="cancel"
+            class="btn btn-outline"
+            type="button"
+            id="closeProfile">
+            Cancel
+          </button>
+          <button value="default" class="btn btn-primary" type="submit">
+            Save Profile
+          </button>
+        </menu>
+      </form>
+    </dialog>
 
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

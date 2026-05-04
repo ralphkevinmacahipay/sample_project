@@ -1,0 +1,27 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "CFaH: Launch on localhost (recommended)",
+      "type": "pwa-chrome",
+      "request": "launch",
+      "url": "http://localhost:5500",
+      "webRoot": "${workspaceFolder}",
+      "presentation": {
+        "group": "CFaH",
+        "order": 1
+      }
+    },
+    {
+      "name": "CFaH: Open index.html (file mode)",
+      "type": "pwa-chrome",
+      "request": "launch",
+      "file": "${workspaceFolder}/index.html",
+      "webRoot": "${workspaceFolder}",
+      "presentation": {
+        "group": "CFaH",
+        "order": 2
+      }
+    }
+  ]
+}

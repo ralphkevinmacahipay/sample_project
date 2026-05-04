@@ -1,0 +1,10 @@
+{
+  "name": "Community Food and Health Toolkit",
+  "short_name": "CFaH Toolkit",
+  "description": "Modular decision-support toolkit for integrated food and nutrition interventions in small island settings.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#eef3ee",
+  "theme_color": "#0f8f5a",
+  "icons": []
+}
